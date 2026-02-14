@@ -1,0 +1,65 @@
+.calculator-body {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.form-label {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 50px;
+    margin-top: 50px;
+}
+
+form {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.main-content {
+    display: flex;
+    justify-content: center;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+.th1 {
+    width: 300px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.sh-r {
+    vertical-align: top;
+    text-align: center;
+}
+
+.input-field {
+    text-align: center;
+    width: 80px;
+}
+
+.form-button {
+    margin-top: 50px;
+    width: 200px;
+    height: 75px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}

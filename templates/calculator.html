@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Веб калькулятор</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="calculator-body">
+    <h5 class="form-label">Веб калькулятор для розрахунку електричних навантажень об'єктів з використанням методу впорядкованих діаграм</h5>
+    <div id="main-content" class="main-content">
+        <form id="myForm" method="post" action="/submit">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="th1">Підрозділи</th>
+                        <th>Найменування ЕП</th>
+                        <th>η<sub>н</sub></th>
+                        <th>cos φ</th>
+                        <th>U<sub>н</sub>, кB</th>
+                        <th>n, шт</th>
+                        <th>P<sub>н</sub>, кBT</th>
+                        <th>n * P<sub>н</sub>, кBT</th>
+                        <th>K<sub>в</sub></th>
+                        <th>tg φ</th>
+                        <th>n * P<sub>н</sub> * K<sub>в</sub>, кBT</th>
+                        <th>n * P<sub>н</sub> * K<sub>в</sub> * tg φ, квар</th>
+                        <th>n * P<sup>2</sup><sub>н</sub></th>
+                        <th>n<sup>e</sup></th>
+                        <th>K<sub>p</sub></th>
+                        <th>P<sub>p</sub>, kBt</th>
+                        <th>Q<sub>p</sub>, квар</th>
+                        <th>S<sub>p</sub>, кВТ * А</th>
+                        <th>I<sub>p</sub>, А</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td rowspan="8" class="sh-r">Шр 1</td>
+                    <td>Шліфувальний верстат (1-4)</td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_effic_coef_ep" class="form-control" value="0.92" style="font-size: 16px; text-align: center;"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_power_coef" class="form-control" value="0.9" style="font-size: 16px; text-align: center;"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_voltage" class="form-control" value="0.38" style="font-size: 16px; text-align: center;"></div></td>
+                    <td><div class="input-field"><input type="number" name="number_of_ep1" class="form-control" value="4" style="font-size: 16px; text-align: center;"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_power_of_ep1" class="form-control" value="20" style="font-size: 16px; text-align: center;"></div></td>
+                    <td class="calc-3-1">???</td>
+                    <td><div class="input-field"><input type="number" step="any" name="coef_using1" class="form-control" value="0.15" style="font-size: 16px; text-align: center;"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="reactive_power_coef1" class="form-control" value="1.33" style="font-size: 16px; text-align: center;"></div></td>
+                    <td class="result-4-1-list">???</td>
+                    <td class="mult-on-reactive-power">???</td>
+                    <td class="pow-nominal-on-numb-ep">???</td>
+                    <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td class="result_3_2">???</td>
+                </tr>
+                <tr>
+                    <td>Свердлильний верстат (5-6)</td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_effic_coef_ep" class="form-control" value="0.92"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_power_coef" class="form-control" value="0.9"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_voltage" class="form-control" value="0.38"></div></td>
+                    <td><div class="input-field"><input type="number" name="number_of_ep2" class="form-control" value="2"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_power_of_ep2" class="form-control" value="14"></div></td>
+                    <td class="calc-3-1">???</td>
+                    <td><div class="input-field"><input type="number" step="any" name="coef_using2" class="form-control" value="0.12"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="reactive_power_coef2" class="form-control" value="1"></div></td>
+                    <td class="result-4-1-list">???</td>
+                    <td class="mult-on-reactive-power">???</td>
+                    <td class="pow-nominal-on-numb-ep">???</td>
+                    <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td class="result_3_2">???</td>
+                </tr>
+                <tr>
+                    <td>Фугувальний верстат (9-12)</td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_effic_coef_ep" class="form-control" value="0.92"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_power_coef" class="form-control" value="0.9"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_voltage" class="form-control" value="0.38"></div></td>
+                    <td><div class="input-field"><input type="number" name="number_of_ep3" class="form-control" value="4"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_power_of_ep3" class="form-control" value="42"></div></td>
+                    <td class="calc-3-1">???</td>
+                    <td><div class="input-field"><input type="number" step="any" name="coef_using3" class="form-control" value="0.15"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="reactive_power_coef3" class="form-control" value="1.33"></div></td>
+                    <td class="result-4-1-list">???</td>
+                    <td class="mult-on-reactive-power">???</td>
+                    <td class="pow-nominal-on-numb-ep">???</td>
+                    <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td class="result_3_2">???</td>
+                </tr>
+                <tr>
+                    <td>Циркулярна пила (13)</td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_effic_coef_ep" class="form-control" value="0.92"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_power_coef" class="form-control" value="0.9"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_voltage" class="form-control" value="0.38"></div></td>
+                    <td><div class="input-field"><input type="number" name="number_of_ep4" class="form-control" value="1"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_power_of_ep4" class="form-control" value="36"></div></td>
+                    <td class="calc-3-1">???</td>
+                    <td><div class="input-field"><input type="number" step="any" name="coef_using4" class="form-control" value="0.3"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="reactive_power_coef4" class="form-control" value="1.52"></div></td>
+                    <td class="result-4-1-list">???</td>
+                    <td class="mult-on-reactive-power">???</td>
+                    <td class="pow-nominal-on-numb-ep">???</td>
+                    <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td class="result_3_2">???</td>
+                </tr>
+                <tr>
+                    <td>Прес (16)</td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_effic_coef_ep" class="form-control" value="0.92"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_power_coef" class="form-control" value="0.9"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_voltage" class="form-control" value="0.38"></div></td>
+                    <td><div class="input-field"><input type="number" name="number_of_ep5" class="form-control" value="1"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_power_of_ep5" class="form-control" value="20"></div></td>
+                    <td class="calc-3-1">???</td>
+                    <td><div class="input-field"><input type="number" step="any" name="coef_using5" class="form-control" value="0.5"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="reactive_power_coef5" class="form-control" value="0.75"></div></td>
+                    <td class="result-4-1-list">???</td>
+                    <td class="mult-on-reactive-power">???</td>
+                    <td class="pow-nominal-on-numb-ep">???</td>
+                    <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td class="result_3_2">???</td>
+                </tr>
+                <tr>
+                    <td>Полірувальний верстат (24)</td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_effic_coef_ep" class="form-control" value="0.92"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_power_coef" class="form-control" value="0.9"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_voltage" class="form-control" value="0.38"></div></td>
+                    <td><div class="input-field"><input type="number" name="number_of_ep6" class="form-control" value="1"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_power_of_ep6" class="form-control" value="40"></div></td>
+                    <td class="calc-3-1">???</td>
+                    <td><div class="input-field"><input type="number" step="any" name="coef_using6" class="form-control" value="0.2"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="reactive_power_coef6" class="form-control" value="1"></div></td>
+                    <td class="result-4-1-list">???</td>
+                    <td class="mult-on-reactive-power">???</td>
+                    <td class="pow-nominal-on-numb-ep">???</td>
+                    <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td class="result_3_2">???</td>
+                </tr>
+                <tr>
+                    <td>Фрезерний верстат (26-27)</td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_effic_coef_ep" class="form-control" value="0.92"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_power_coef" class="form-control" value="0.9"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_voltage" class="form-control" value="0.38"></div></td>
+                    <td><div class="input-field"><input type="number" name="number_of_ep7" class="form-control" value="2"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_power_of_ep7" class="form-control" value="32"></div></td>
+                    <td class="calc-3-1">???</td>
+                    <td><div class="input-field"><input type="number" step="any" name="coef_using7" class="form-control" value="0.2"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="reactive_power_coef7" class="form-control" value="1"></div></td>
+                    <td class="result-4-1-list">???</td>
+                    <td class="mult-on-reactive-power">???</td>
+                    <td class="pow-nominal-on-numb-ep">???</td>
+                    <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td class="result_3_2">???</td>
+                </tr>
+                <tr>
+                    <td>Вентилятор (36)</td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_effic_coef_ep" class="form-control" value="0.92"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_power_coef" class="form-control" value="0.9"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_voltage" class="form-control" value="0.38"></div></td>
+                    <td><div class="input-field"><input type="number" name="number_of_ep8" class="form-control" value="1"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_power_of_ep8" class="form-control" value="20"></div></td>
+                    <td class="calc-3-1">???</td>
+                    <td><div class="input-field"><input type="number" step="any" name="coef_using8" class="form-control" value="0.65"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="reactive_power_coef8" class="form-control" value="0.75"></div></td>
+                    <td class="result-4-1-list">???</td>
+                    <td class="mult-on-reactive-power">???</td>
+                    <td class="pow-nominal-on-numb-ep">???</td>
+                    <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td class="result_3_2">???</td>
+                </tr>
+                <tr>
+                    <td colspan="2">всього ШР 1</td>
+                    <td>-</td><td>-</td><td>-</td>
+                    <td class="count-ep">???</td>
+                    <td>-</td>
+                    <td class="count-3-1">???</td>
+                    <td class="result-4-1">???</td>
+                    <td>-</td>
+                    <td class="sh-n-P-K">???</td>
+                    <td class="sum-mult-on-reactive-power">???</td>
+                    <td class="sum_pow_numb_ep_mult_on_nom_power">???</td>
+                    <td class="result_4_2">???</td>
+                    <td class="result_4_3">???</td>
+                    <td class="result_4_4">???</td>
+                    <td class="result_4_5">???</td>
+                    <td class="result_4_6">???</td>
+                    <td class="result_4_7">???</td>
+                </tr>
+                <tr>
+                    <td colspan="2">всього ШР 2</td>
+                    <td>-</td><td>-</td><td>-</td>
+                    <td class="count-ep">???</td>
+                    <td>-</td>
+                    <td class="count-3-1">???</td>
+                    <td class="result-4-1">???</td>
+                    <td>-</td>
+                    <td class="sh-n-P-K">???</td>
+                    <td class="sum-mult-on-reactive-power">???</td>
+                    <td class="sum_pow_numb_ep_mult_on_nom_power">???</td>
+                    <td class="result_4_2">???</td>
+                    <td class="result_4_3">???</td>
+                    <td class="result_4_4">???</td>
+                    <td class="result_4_5">???</td>
+                    <td class="result_4_6">???</td>
+                    <td class="result_4_7">???</td>
+                </tr>
+                <tr>
+                    <td colspan="2">всього ШР 3</td>
+                    <td>-</td><td>-</td><td>-</td>
+                    <td class="count-ep">???</td>
+                    <td>-</td>
+                    <td class="count-3-1">???</td>
+                    <td class="result-4-1">???</td>
+                    <td>-</td>
+                    <td class="sh-n-P-K">???</td>
+                    <td class="sum-mult-on-reactive-power">???</td>
+                    <td class="sum_pow_numb_ep_mult_on_nom_power">???</td>
+                    <td class="result_4_2">???</td>
+                    <td class="result_4_3">???</td>
+                    <td class="result_4_4">???</td>
+                    <td class="result_4_5">???</td>
+                    <td class="result_4_6">???</td>
+                    <td class="result_4_7">???</td>
+                </tr>
+                <tr>
+                    <td rowspan="2">Крупні ЕП, що живляться від ТП</td>
+                    <td>Зварювальний трансформатор</td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_effic_coef_ep" class="form-control" value="0.92"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_power_coef" class="form-control" value="0.9"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_voltage" class="form-control" value="0.38"></div></td>
+                    <td><div class="input-field"><input type="number" name="number_of_ep9" class="form-control" value="2"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_power_of_ep9" class="form-control" value="100"></div></td>
+                    <td class="calc-3-1">???</td>
+                    <td><div class="input-field"><input type="number" step="any" name="coef_using9" class="form-control" value="0.2"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="reactive_power_coef9" class="form-control" value="3"></div></td>
+                    <td class="result-4-1-list">???</td>
+                    <td class="mult-on-reactive-power">???</td>
+                    <td class="pow-nominal-on-numb-ep">???</td>
+                    <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td class="result_3_2">???</td>
+                </tr>
+                <tr>
+                    <td>Сушильна шафа</td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_effic_coef_ep" class="form-control" value="0.92"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_power_coef" class="form-control" value="0.9"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="load_voltage" class="form-control" value="0.38"></div></td>
+                    <td><div class="input-field"><input type="number" name="number_of_ep10" class="form-control" value="2"></div></td>
+                    <td><div class="input-field"><input type="number" step="any" name="nominal_power_of_ep10" class="form-control" value="120"></div></td>
+                    <td class="calc-3-1">???</td>
+                    <td><div class="input-field"><input type="number" step="any" name="coef_using10" class="form-control" value="0.8"></div></td>
+                    <td>-</td>
+                    <td class="result-4-1-list">???</td>
+                    <td>-</td>
+                    <td class="pow-nominal-on-numb-ep">???</td>
+                    <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    <td class="result_3_2">???</td>
+                </tr>
+                <tr>
+                    <td colspan="2">Всього, навантаження цеху</td>
+                    <td>-</td><td>-</td><td>-</td>
+                    <td>81</td>
+                    <td>-</td>
+                    <td>2330.0</td>
+                    <td class="result_6_1">???</td>
+                    <td>-</td>
+                    <td>752.0</td>
+                    <td>657.0</td>
+                    <td>96399.0</td>
+                    <td class="result_6_2">???</td>
+                    <td class="result_6_3">???</td>
+                    <td class="result_6_4">???</td>
+                    <td class="result_6_5">???</td>
+                    <td class="result_6_6">???</td>
+                    <td class="result_6_7">???</td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="button-container">
+                <button class="btn btn-success form-button" type="submit">Calculate</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('myForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const formData = new FormData(this);
+    fetch('/submit', {
+        method: 'POST',
+        body: formData
+    })
+    .then(function(response) {
+        return response.text().then(function(text) {
+            var data;
+            try { data = JSON.parse(text); } catch (e) {
+                if (!response.ok) {
+                    alert('Помилка сервера: ' + text);
+                    return null;
+                }
+                throw e;
+            }
+            if (!response.ok) {
+                var msg = data.errors || data.error || response.statusText;
+                alert(msg);
+                return null;
+            }
+            return data;
+        });
+    })
+    .then(function(result) {
+        if (!result) return;
+        let elements = document.getElementsByClassName('calc-3-1');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.results_3_1[i];
+        }
+        elements = document.getElementsByClassName('count-ep');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.results_ep_count;
+        }
+        elements = document.getElementsByClassName('count-3-1');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.results_count_3_1_first_8;
+        }
+        elements = document.getElementsByClassName('result-4-1');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.results_count_4_1;
+        }
+        elements = document.getElementsByClassName('result-4-1-list');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_4_1_list[i];
+        }
+        elements = document.getElementsByClassName('sh-n-P-K');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_4_1_sum;
+        }
+        elements = document.getElementsByClassName('mult-on-reactive-power');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_mult_on_reactive_power_coefs[i];
+        }
+        elements = document.getElementsByClassName('sum-mult-on-reactive-power');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.sum_mult_on_reactive_power;
+        }
+        elements = document.getElementsByClassName('pow-nominal-on-numb-ep');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_pow_number_ep_mult_on_nominal_power[i];
+        }
+        elements = document.getElementsByClassName('sum_pow_numb_ep_mult_on_nom_power');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.sum_pow_number_ep_mult_on_nominal_power;
+        }
+        elements = document.getElementsByClassName('result_4_2');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_4_2;
+        }
+        elements = document.getElementsByClassName('result_4_3');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_4_3;
+        }
+        elements = document.getElementsByClassName('result_4_4');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_4_4;
+        }
+        elements = document.getElementsByClassName('result_4_5');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_4_5;
+        }
+        elements = document.getElementsByClassName('result_4_6');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_4_6;
+        }
+        elements = document.getElementsByClassName('result_4_7');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_4_7;
+        }
+        elements = document.getElementsByClassName('result_3_2');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_list_3_2[i];
+        }
+        elements = document.getElementsByClassName('result_6_1');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_6_1;
+        }
+        elements = document.getElementsByClassName('result_6_2');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_6_2;
+        }
+        elements = document.getElementsByClassName('result_6_3');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_6_3;
+        }
+        elements = document.getElementsByClassName('result_6_4');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_6_4;
+        }
+        elements = document.getElementsByClassName('result_6_5');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_6_5;
+        }
+        elements = document.getElementsByClassName('result_6_6');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_6_6;
+        }
+        elements = document.getElementsByClassName('result_6_7');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].innerHTML = result.result_6_7;
+        }
+    })
+    .catch(function(error) { console.error('Error:', error); });
+});
+</script>
+</body>
+</html>
